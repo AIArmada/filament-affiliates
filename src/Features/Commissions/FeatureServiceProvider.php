@@ -5,16 +5,19 @@ declare(strict_types=1);
 namespace AIArmada\FilamentAffiliates\Features\Commissions;
 
 use AIArmada\Affiliates\Features\Commissions\Models\AffiliateCommissionTemplate;
+use AIArmada\FilamentAffiliates\Contracts\AdminPanelContribution;
 use AIArmada\FilamentAffiliates\Features\Commissions\EntryPoints\Filament\Policies\AffiliateCommissionTemplatePolicy;
-use AIArmada\FilamentAffiliates\Platform\FeatureModule as FeatureModuleContract;
-use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Support\ServiceProvider;
 
-final class FeatureModule implements FeatureModuleContract
+final class FeatureServiceProvider extends ServiceProvider
 {
-    public function register(Application $app): void {}
+    public function register(): void
+    {
+        $this->app->tag(Extensions\AdminPanelContribution::class, AdminPanelContribution::class);
+    }
 
-    public function boot(Application $app): void
+    public function boot(): void
     {
         Gate::policy(AffiliateCommissionTemplate::class, AffiliateCommissionTemplatePolicy::class);
     }
